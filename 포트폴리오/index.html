@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>INSTARFILM — Wedding Films</title>
+  <meta name="description" content="INSTARFILM wedding film portfolio." />
+
+  <!-- Pretendard (깔끔/선호도 높음) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="#top">
+        <span class="brand__mark"></span>
+        <span class="brand__text">INSTARFILM</span>
+      </a>
+
+      <nav class="nav__menu">
+        <a href="#works">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn btn--sm">Inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <p class="kicker">WEDDING FILMS · SEOUL / NATIONWIDE</p>
+        <h1 class="title">Clean. Timeless. Emotional.</h1>
+        <p class="desc">
+          과하지 않은 연출, 자연스러운 감정, 그리고 오래 남는 기록.
+          INSTARFILM의 모든 포트폴리오는 아래에서 바로 확인할 수 있어요.
+        </p>
+
+        <div class="hero__cta">
+          <a class="btn" href="#works">View Portfolio</a>
+          <a class="btn btn--ghost" href="https://www.youtube.com/@instarfilm9071" target="_blank" rel="noreferrer">YouTube Channel</a>
+        </div>
+
+        <div class="hero__player" id="heroPlayer"></div>
+        <p class="hint">* 포트폴리오 클릭 시 사이트 안에서 바로 재생됩니다.</p>
+      </div>
+    </section>
+
+    <!-- WORKS -->
+    <section class="section" id="works">
+      <div class="container head">
+        <h2>Portfolio</h2>
+        <p>@instarfilm9071 업로드 영상을 사이트에 전부 나열합니다.</p>
+      </div>
+
+      <div class="container toolbar">
+        <div class="tabs">
+          <button class="tab isActive" data-filter="all">All</button>
+          <button class="tab" data-filter="film">Films</button>
+          <button class="tab" data-filter="short">Shorts</button>
+        </div>
+        <div class="search">
+          <input id="searchInput" placeholder="검색 (제목)" />
+        </div>
+      </div>
+
+      <div class="container grid" id="grid"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section section--alt" id="about">
+      <div class="container about">
+        <div>
+          <h2>About INSTARFILM</h2>
+          <p>
+            웨딩의 흐름을 “장면”이 아니라 “이야기”로 남깁니다.
+            현장 사운드, 무드, 감정선을 정돈된 편집으로 담아냅니다.
+          </p>
+          <div class="chips">
+            <span>4K</span><span>Color</span><span>Sound</span><span>Multi-cam</span>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="label">Deliverables</p><p>Highlight / Full / Shorts (옵션)</p>
+          <p class="label">Coverage</p><p>Seoul · Nationwide</p>
+          <p class="label">Response</p><p>24h 이내 회신 목표</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container head">
+        <h2>Inquiry</h2>
+        <p>가장 빠른 문의 채널로 연결해두면 전환율이 좋아요.</p>
+      </div>
+
+      <div class="container contact">
+        <div class="card">
+          <h3>Contact</h3>
+          <p><b>YouTube</b> <a href="https://www.youtube.com/@instarfilm9071" target="_blank" rel="noreferrer">@instarfilm9071</a></p>
+          <p><b>Instagram</b> @instarfilm</p>
+          <p><b>Email</b> instarfilm@email.com</p>
+          <p><b>Kakao</b> @instarfilm</p>
+          <div class="ctaRow">
+            <a class="btn" href="mailto:instarfilm@email.com">Email</a>
+            <a class="btn btn--ghost" href="#works">Portfolio</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>How to book</h3>
+          <ol>
+            <li>예식일 / 장소 / 구성(1캠/2캠) 전달</li>
+            <li>견적/일정 확인</li>
+            <li>계약 후 촬영 진행</li>
+          </ol>
+          <p class="hint">* 원하면 “문의 폼 실제 전송(EmailJS/구글폼)”도 붙여줄게.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> INSTARFILM</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__bg" data-close="true"></div>
+    <div class="modal__box" role="dialog" aria-modal="true">
+      <button class="modal__close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal__stage" id="modalStage"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       ✅ 여기만 채우면 “전부 나열” 완료
+       videos: [{ id:"YouTubeVideoId", title:"...", type:"film|short" }, ...]
+       (id만 있어도 되고 title/type은 없어도 됨)
+  ====================================================== -->
+  <script id="portfolio-data" type="application/json">
+  {
+    "channelUrl": "https://www.youtube.com/@instarfilm9071",
+    "heroVideoId": "",
+    "videos": []
+  }
+  </script>
+
+  <script src="./app.js"></script>
+</body>
+</html>
